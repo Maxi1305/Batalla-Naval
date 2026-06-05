@@ -15,15 +15,8 @@ public class EnemyMissileScript : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Ship")) // Verifica el tag del barco
-        {
-            if (collision.gameObject.name == "Submarine") targetTileLocation.y += 0.3f;
-            gameManager.EnemyHitPlayer(targetTileLocation, targetTile, collision.gameObject);
-        }
-        else
-        {
-            enemyScript.PauseAndEnd(targetTile);
-        }
+        // Este sistema ya no se usa en el nuevo modo de combate por turnos
+        Debug.Log("Misil enemigo impactó - Sistema obsoleto, usando nuevo sistema por turnos");
         Destroy(gameObject);
     }
 
